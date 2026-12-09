@@ -2,6 +2,8 @@ from marshmallow import Schema, fields, validate, validates_schema, ValidationEr
 
 
 class ExerciseSchema(Schema):
+    """Validates and serializes exercises, including the workouts they appear in."""
+
     id = fields.Int(dump_only=True)
     name = fields.Str(required=True, validate=validate.Length(min=1, max=100))
     category = fields.Str(required=True, validate=validate.Length(min=1, max=50))
@@ -12,6 +14,8 @@ class ExerciseSchema(Schema):
 
 
 class WorkoutSchema(Schema):
+    """Validates and serializes workouts, including their exercises."""
+
     id = fields.Int(dump_only=True)
     date = fields.Date(required=True)
     duration_minutes = fields.Int(required=True, validate=validate.Range(min=1, max=600))
@@ -22,6 +26,8 @@ class WorkoutSchema(Schema):
 
 
 class WorkoutExerciseSchema(Schema):
+    """Validates reps/sets/duration when adding an exercise to a workout."""
+
     id = fields.Int(dump_only=True)
     workout_id = fields.Int(dump_only=True)
     exercise_id = fields.Int(dump_only=True)

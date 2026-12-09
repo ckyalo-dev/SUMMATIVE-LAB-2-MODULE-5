@@ -6,6 +6,8 @@ db = SQLAlchemy()
 
 
 class Exercise(db.Model):
+    """A reusable exercise. Names are unique so trainers can reuse them across workouts."""
+
     __tablename__ = 'exercises'
 
     __table_args__ = (
@@ -28,6 +30,8 @@ class Exercise(db.Model):
         return value.strip()
 
 class Workout(db.Model):
+    """A single workout session with a date, length in minutes and optional notes."""
+
     __tablename__ = 'workouts'
 
     id = db.Column(db.Integer, primary_key=True)
@@ -51,6 +55,8 @@ class Workout(db.Model):
 
 
 class WorkoutExercise(db.Model):
+    """Join table linking a workout to an exercise, with reps, sets and/or duration."""
+
     __tablename__ = 'workout_exercises'
 
     id = db.Column(db.Integer, primary_key=True)
