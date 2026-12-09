@@ -31,10 +31,19 @@ class Workout(db.Model):
     duration_minutes = db.Column(db.Integer, nullable=False)
     notes = db.Column(db.Text)
 
-    # TODO: relationship to WorkoutExercise (back_populates, cascade)
-    # TODO: association_proxy to exercises
-    # TODO: __table_args__ with a CheckConstraint (duration_minutes > 0)
-    # TODO: @validates('duration_minutes')
+    __table_args__ = (
+        CheckConstraint('duration_minutes > 0', name='ck_workout_duration_positive'),
+    )
+
+    workout_exercises = db.relationship(
+        'WorkoutExercise', back_populates='workout', cascade='all, delete-orphan')
+    exercises = association_proxy('workout_exercises', 'exercise')
+
+    @validates('duration_minutes')
+    def validate_duration(self, key, value):
+        if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+            raise ValueError('duration_minutes must be a positive integer')
+        return value
 
 
 class WorkoutExercise(db.Model):
