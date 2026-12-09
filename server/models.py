@@ -56,6 +56,22 @@ class WorkoutExercise(db.Model):
     sets = db.Column(db.Integer)
     duration_seconds = db.Column(db.Integer)
 
-    # TODO: relationship to Workout and to Exercise (back_populates)
-    # TODO: __table_args__ with CheckConstraints (reps/sets > 0)
-    # TODO: @validates('reps', 'sets', 'duration_seconds')
+    __table_args__ = (
+        CheckConstraint('reps IS NULL OR reps > 0', name='ck_we_reps_positive'),
+        CheckConstraint('sets IS NULL OR sets > 0', name='ck_we_sets_positive'),
+        CheckConstraint('duration_seconds IS NULL OR duration_seconds > 0',
+                        name='ck_we_duration_positive'),
+        CheckConstraint('reps IS NOT NULL OR duration_seconds IS NOT NULL',
+                        name='ck_we_reps_or_duration'),
+    )
+
+    workout = db.relationship('Workout', back_populates='workout_exercises')
+    exercise = db.relationship('Exercise', back_populates='workout_exercises')
+
+    @validates('reps', 'sets', 'duration_seconds')
+    def validate_positive(self, key, value):
+        if value is None:
+            return value
+        if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+            raise ValueError(f'{key} must be a positive integer')
+        return value
