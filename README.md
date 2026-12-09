@@ -21,6 +21,12 @@ flask run --port 5555
 ```
 The API is served at http://127.0.0.1:5555.
 
+## Tests
+```bash
+cd server
+python -m pytest tests -v
+```
+
 ## Models
 - **Exercise:** name (unique), category, equipment_needed
 - **Workout:** date, duration_minutes, notes
@@ -30,7 +36,7 @@ A workout has many exercises through WorkoutExercise, and an exercise has many w
 
 ## Validations
 - **Table constraints:** unique exercise name; non-blank exercise name; duration_minutes > 0; reps, sets and duration_seconds > 0 when given; reps or duration_seconds required.
-- **Model validations:** non-blank name, positive integer duration, reps, sets and duration_seconds.
+- **Model validations:** non-blank name; positive integer duration, reps, sets and duration_seconds.
 - **Schema validations:** required fields, length and range limits, valid date format, reps or duration_seconds required.
 
 ## Endpoints
@@ -47,9 +53,3 @@ A workout has many exercises through WorkoutExercise, and an exercise has many w
 | POST | `/workouts/<workout_id>/exercises/<exercise_id>/workout_exercises` | Add an exercise to a workout (`reps`, `sets`, `duration_seconds`) |
 
 Invalid data returns `400` with an error message, and a missing record returns `404`.
-
-## Example
-```bash
-curl -X POST localhost:5555/workouts -H 'Content-Type: application/json' \
-  -d '{"date":"2026-12-10","duration_minutes":40,"notes":"Upper body"}'
-```
