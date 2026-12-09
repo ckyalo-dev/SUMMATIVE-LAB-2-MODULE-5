@@ -1,8 +1,8 @@
 """create tables
 
-Revision ID: e7ae25752fa1
+Revision ID: 951f3c875b2f
 Revises: 
-Create Date: 2026-12-09 13:17:21.009058
+Create Date: 2026-12-09 13:26:54.336543
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = 'e7ae25752fa1'
+revision = '951f3c875b2f'
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -23,7 +23,9 @@ def upgrade():
     sa.Column('name', sa.String(), nullable=False),
     sa.Column('category', sa.String(), nullable=False),
     sa.Column('equipment_needed', sa.Boolean(), nullable=True),
-    sa.PrimaryKeyConstraint('id')
+    sa.CheckConstraint('length(trim(name)) > 0', name='ck_exercise_name_not_blank'),
+    sa.PrimaryKeyConstraint('id'),
+    sa.UniqueConstraint('name')
     )
     op.create_table('workouts',
     sa.Column('id', sa.Integer(), nullable=False),

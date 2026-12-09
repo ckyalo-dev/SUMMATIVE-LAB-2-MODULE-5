@@ -8,8 +8,12 @@ db = SQLAlchemy()
 class Exercise(db.Model):
     __tablename__ = 'exercises'
 
+    __table_args__ = (
+        CheckConstraint('length(trim(name)) > 0', name='ck_exercise_name_not_blank'),
+    )
+
     id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String, nullable=False)
+    name = db.Column(db.String, nullable=False, unique=True)
     category = db.Column(db.String, nullable=False)
     equipment_needed = db.Column(db.Boolean, default=False)
 
