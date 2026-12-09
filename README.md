@@ -53,3 +53,9 @@ Invalid data returns `400` with an error message, and a missing record returns `
 curl -X POST localhost:5555/workouts -H 'Content-Type: application/json' \
   -d '{"date":"2026-12-10","duration_minutes":40,"notes":"Upper body"}'
 ```
+
+## Tests
+```bash
+cd server
+python -m pytest tests -v
+```
